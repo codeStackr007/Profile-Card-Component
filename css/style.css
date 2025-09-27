@@ -1,0 +1,257 @@
+/* ====================================
+   ## BASE STYLES
+   ==================================== */
+/* Normalize/Reset */
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Base Document Styles */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  line-height: 1.6;
+  font-family: var(--font-family-primary);
+  color: var(--Grey-500);
+  font-size: var(--font-size-base);
+  background: url("../images/bg-pattern-top.svg") top -400px left -200px / 880px
+      no-repeat,
+    url("../images/bg-pattern-bottom.svg") bottom -300px right -200px / 880px
+      no-repeat,
+    var(--Blue-600);
+}
+
+/* Fluid Image Enhancements */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ====================================
+   ## CUSTOM PROPERTIES
+   ==================================== */
+/* Color Palette Variables */
+:root {
+  /* Primary Colors */
+  --Blue-600: hsl(185, 75%, 39%);
+  --Navy-950: hsl(229, 23%, 23%);
+  --Gray-500: hsl(227, 10%, 46%);
+
+  /* Neutral Colors */
+  --Grey-100: hsl(225, 10%, 92%);
+  --Grey-300: rgba(150, 150, 150, 0.3);
+
+  /* Typography Variables */
+  --font-family-primary: "Kumbh Sans", sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+  --font-size-base: 18px;
+  --font-size-stat: 20px;
+  --font-size-stat-label: 14px;
+
+  /* Spacing Variables */
+  --card-padding: 2rem;
+  --card-border-radius: 15px;
+  --profile-border-width: 7px;
+  --profile-overlap: 50px;
+}
+
+/* ====================================
+   ## UTILITIES
+   ==================================== */
+/* Global Layout Container */
+.container {
+  padding: 3rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+}
+
+/* ====================================
+   ## ACCESSIBILITY
+   ==================================== */
+/* Text Selection */
+::selection {
+  background-color: var(--Gray-500);
+  color: white;
+}
+
+::-moz-selection {
+  background-color: var(--Gray-500);
+  color: white;
+}
+
+/* Focus Management */
+*:focus {
+  outline: none;
+}
+
+/* Focus State for Links */
+a:focus {
+  outline: 2px solid var(--Navy-950);
+  border-radius: 0.2rem;
+}
+
+/* ====================================
+   ## CARD COMPONENT
+   ==================================== */
+.card {
+  padding: 0;
+  background: #fff;
+  max-width: 400px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--card-border-radius);
+  overflow: hidden;
+  box-shadow: 0px 7px 20px 4px rgba(0, 0, 0, 0.2);
+}
+
+.card__header {
+  background: url("../images/bg-pattern-card.svg") center/cover no-repeat;
+  width: 100%;
+  height: auto;
+  padding: 4rem;
+}
+
+.card__profile-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+  position: relative;
+}
+
+.card__profile-image img {
+  border-radius: 50%;
+  border: var(--profile-border-width) solid #fff;
+  position: absolute;
+  top: 10px;
+}
+
+.card__body {
+  padding: 4.5rem 2rem 2rem 2rem;
+  border-bottom: 1px solid var(--Grey-300);
+}
+
+.card__user-info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.card__name {
+  font-size: var(--font-size-base);
+  display: flex;
+  gap: 0.5rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--Navy-950);
+}
+
+.card__age,
+.card__location {
+  color: var(--Gray-500);
+  font-weight: var(--font-weight-regular);
+}
+
+.card__stats {
+  padding: 1.5rem var(--card-padding);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.card__stat {
+  text-align: center;
+}
+
+.card__stat-number {
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-stat);
+  color: var(--Navy-950);
+}
+
+.card__stat-label {
+  color: var(--Gray-500);
+  font-size: var(--font-size-stat-label);
+  letter-spacing: 2px;
+}
+
+/* ====================================
+   ## FOOTER
+   ==================================== */
+/* Attribution Text */
+.attribution {
+  text-align: center;
+  padding: 1rem 0;
+  margin-top: auto;
+  font-size: 0.87rem;
+  color: var(--Grey-500);
+  font-weight: var(--font-weight-regular);
+}
+
+/* Attribution Links */
+.attribution a {
+  color: var(--Grey-500);
+  text-decoration: underline;
+  font-weight: var(--font-weight-bold);
+  transition: color 0.3s ease-in-out;
+  color: var(--Grey-100);
+}
+
+/* ====================================
+   ## RESPONSIVE DESIGN
+   ==================================== */
+/* Mobile Screens Styles (320px - 540px) */
+@media (max-width: 540px) {
+  body {
+    background: url("../images/bg-pattern-top.svg") top -200px left -250px /
+        440px no-repeat,
+      url("../images/bg-pattern-bottom.svg") bottom -150px right -250px / 440px
+        no-repeat,
+      var(--Blue-600);
+  }
+
+  .container {
+    padding: 1.3rem;
+  }
+
+  .attribution {
+    font-size: 0.77rem;
+  }
+}
+
+/* Tablet Screens Styles */
+@media (min-width: 541px) and (max-width: 1114px) {
+  body {
+    background: url("../images/bg-pattern-top.svg") top -260px left -290px /
+        540px no-repeat,
+      url("../images/bg-pattern-bottom.svg") bottom -180px right -270px / 540px
+        no-repeat,
+      var(--Blue-600);
+  }
+
+  .container {
+    padding: 2rem;
+  }
+
+  .attribution {
+    font-size: 1rem;
+  }
+}
+/* Large tablets/small laptops */
+@media (min-width: 768px) and (max-width: 1280px) {
+  body {
+    background: url("../images/bg-pattern-top.svg") top -300px left -220px /
+        650px no-repeat,
+      url("../images/bg-pattern-bottom.svg") bottom -250px right -220px / 650px
+        no-repeat,
+      var(--Blue-600);
+  }
+}
